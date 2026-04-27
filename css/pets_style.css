@@ -45,12 +45,18 @@ html{
     background-color: aqua;
     width: 100%;
     text-align: center;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
 .header__nav {
     display: flex;
     flex-direction: row;
     width: 70%;
+}
+
+.header__mobilemenu {
+    display: none;
 }
 
 .nav__list {
@@ -169,4 +175,83 @@ html{
 .footer__image:hover{
     max-height: 10vh;
     max-width: 10vw;
+}
+
+    @media  (max-width: 767px){
+        .nav__list{
+            display: none;
+        }
+
+        .header__mobilemenu{
+            display: flex;
+            max-width: 50%;
+            justify-content: flex-end;
+            background-color: red;
+            right: 0;
+        }
+
+        .mobilemenu__icon {
+            position: absolute;
+            max-width: 5rem;
+            max-height: 5rem;
+            background-color:aqua;
+            border: 1px solid black; 
+            right: 0.5rem;
+        }
+
+        .mobilemenu__list {
+            position: absolute;
+            display: none;
+            list-style: none;
+            gap: 2rem;
+            top: 5rem;
+            min-width: 200px;
+            text-align: center;
+        }
+
+        .mobilemenu__link{
+                text-decoration: none;
+                color: black;
+                height: 100%;
+                width: 100%;
+                border: 2px solid black;
+            }
+
+        .header__figure {
+            min-width: 50%;
+        }
+
+        .header__mobilemenu:hover {
+            .mobilemenu__list {
+                display: flex;
+                flex-direction: column;
+                padding: 1rem;
+            }
+
+            .mobilemenu__link{
+                display: block;
+                padding: 1rem;
+                border-radius: 8px;
+                background-color:beige;             
+            }
+
+            .mobilemenu__link:hover{
+                background-color:blue;
+                color: white;
+            }
+        }
+
+        .section__card {
+            min-width: 240px;
+            max-width: 240px;
+            overflow: hidden;
+            object-fit: cover;
+        }
+    }
+
+@media (min-width:768px) and (max-width: 1024px){
+    .section__card{
+        min-height: 31vh;
+        min-width: 160px;
+    }
 }
